@@ -1,20 +1,51 @@
 public class Personagem{
     
     String nome;
-    int energia;
-    int fome;
-    int sono;
+    private int energia = 10;
+    private int fome = 0;
+    private int sono = 0;
 
     void cacar(){
-        System.out.println("Cacando");
+        //so pode caçar com 2 pontos ou mais e perde um ponto de sono e de fome quando caça
+        if(energia >= 2){
+            System.out.println(nome + " Cacando");
+            energia -= 2;
+        }
+        else{
+            System.out.println(nome + " Esta sem energia para cacar.");
+        }
+        sono = Math.min(fome + 1 , 10);
+        fome = Math.min(fome + 1 , 10);
+        
     }
 
     void comer(){
-        System.out.println("Comendo");
+        //quando ele come ele reduz a fome em um sono e ganha um de energia
+        if(fome > 0){
+            System.out.println(nome + " Comendo");
+            fome--;
+            energia = Math.min(energia + 1 , 10);
+        }
+        else{
+            System.out.println(nome + " Esta sem fome");
+        }
     }
 
     void dormir(){
-        System.out.println("Dormindo");
+        //reduzir um ponto seu nivel de sono e ganha 1 ponto de energia
+        if(sono > 0){
+            System.out.println(nome + " Dormindo");
+            sono--;
+            energia = Math.min(energia + 1 , 10);
+        }
+        else{
+            System.out.println(nome + " Esta sem sono");
+        }
     }
+    
+    public String toString(){
+        return String.format("e: %d , f: %d , s: %d",energia , fome , sono);
+
+}
 
 }
