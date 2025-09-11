@@ -5,10 +5,15 @@ public class JogoV2{
 
         var gerador = new Random();
 
-        var p1 = new Personagem();
-        var p2 = new Personagem();
+        var p1 = new Personagem(5 , 10 , 2);
+        var p2 = new Personagem(1 , 3 , 10);
+        var p3  new Personagem();
+
+
         p1.nome = "Joao";
         p2.nome = "Branch";
+        p3.nome = "Antonio";
+
         while(true){
             
             var PrimeiraAcao = gerador.nextInt(1,4);

@@ -1,9 +1,26 @@
 public class Personagem{
     
     String nome;
-    private int energia = 10;
-    private int fome = 0;
-    private int sono = 0;
+    private int energia;
+    private int fome;
+    private int sono;
+
+    Personagem(String nome , int energia , int , fome , int sono){
+        this(energia , fome , sono);
+        this.nome = nome;
+    }
+
+    Personagem(String nome){
+        this();
+        this.nome = nome;
+    }
+
+    //exemplo de overload.
+    Personagem(){
+        energia = 10;
+        fome = 0;
+        sono = 0;
+    }
 
     Personagem(int energia,int fome int sono){
         
