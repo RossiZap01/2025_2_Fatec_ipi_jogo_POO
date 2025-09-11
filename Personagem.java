@@ -5,7 +5,7 @@ public class Personagem{
     private int fome;
     private int sono;
 
-    Personagem(String nome , int energia , int , fome , int sono){
+    Personagem(String nome , int energia , int fome , int sono){
         this(energia , fome , sono);
         this.nome = nome;
     }
@@ -22,7 +22,7 @@ public class Personagem{
         sono = 0;
     }
 
-    Personagem(int energia,int fome int sono){
+    Personagem(int energia,int fome ,int sono){
         
         if(energia >= 0 && energia <= 10){
             this.energia = energia;
